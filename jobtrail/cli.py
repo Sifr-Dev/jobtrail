@@ -1,4 +1,5 @@
 # jobtrail prototype entry point (the job tracker).
+# prototype entry point for jobtrail
 import argparse
 import sys
 
