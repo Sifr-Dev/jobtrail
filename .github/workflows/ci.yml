@@ -1,0 +1,21 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+      - name: Migrate a fresh database and start the server
+        env:
+          DATABASE_URL: sqlite:////tmp/ci.db
+          JOBTRAIL_SECRET_KEY: ci-only-secret-ci-only-secret-ci-only
+        run: |
+          alembic upgrade head
+          uvicorn app.main:create_app --factory --port 8000 &
+          sleep 4
+          curl -fsS localhost:8000/health
