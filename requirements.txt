@@ -1,0 +1,1 @@
+fastapi==0.138.1argon2-cffi==25.1.0
