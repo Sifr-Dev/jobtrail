@@ -1,5 +1,8 @@
 # jobtrail
 
+
+> **Provenance:** historical commit timestamps in this repository are reconstructed. See [`PROVENANCE.md`](PROVENANCE.md); they are not proof of original development dates.
+
 English | [العربية](README.ar.md)
 
 I keep my own job search in a spreadsheet, and I wanted to see what a real backend for it looks like when I build every part myself: accounts, tokens, a database that changes over time, work that runs in the background, and an API that documents itself. jobtrail is that backend. It tracks job applications through a pipeline and keeps the history of each one.
