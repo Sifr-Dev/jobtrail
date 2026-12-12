@@ -1,7 +1,7 @@
 # jobtrail
 
 
-> **Provenance:** historical commit timestamps in this repository are reconstructed. See [`PROVENANCE.md`](PROVENANCE.md); they are not proof of original development dates.
+> **Provenance:** historical commit timestamps in this repository are reconstructed. They do not establish original development dates.
 
 English | [العربية](README.ar.md)
 
@@ -74,7 +74,7 @@ scripts/        export_openapi.py
 
 `.github/workflows/ci.yml` installs the development requirements, runs pytest, migrates a fresh SQLite database with Alembic, starts the server with uvicorn and checks `/health`.
 
-It has not been run on GitHub Actions. I ran the same steps in a clean Ubuntu 24.04 root filesystem under bubblewrap with Python 3.12.3 in a fresh virtual environment: 33 tests passed, `alembic upgrade head` applied to an empty database, and the running server answered `/health` with `{"status":"ok","version":"0.1.0"}` and `/docs` with 200. The exact commands and the captured output are in [docs/ci-local.md](docs/ci-local.md).
+See [GitHub Actions](https://github.com/Sifr-Dev/jobtrail/actions/workflows/ci.yml) for CI results. I ran the same steps locally in a clean Ubuntu 24.04 root filesystem under bubblewrap with Python 3.12.3 in a fresh virtual environment: 33 tests passed, `alembic upgrade head` applied to an empty database, and the running server answered `/health` with `{"status":"ok","version":"0.1.0"}` and `/docs` with 200. The exact commands and the captured output are in [docs/ci-local.md](docs/ci-local.md).
 
 ## Licence
 
