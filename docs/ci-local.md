@@ -22,4 +22,3 @@ docs_status=200
 ```
 
 Alembic applied every migration to an empty database, and the running server answered both `/health` and the OpenAPI page.
-

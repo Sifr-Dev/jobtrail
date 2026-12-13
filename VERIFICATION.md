@@ -17,4 +17,3 @@ The three warnings are the Starlette `httpx` deprecation inside FastAPI, not fro
 
 Not re-run here: the bubblewrap clean-rootfs run and Chrome screenshot recorded in `docs/ci-local.md`;
 those need that exact environment and are recorded as owner evidence, not reproduced tonight.
-
