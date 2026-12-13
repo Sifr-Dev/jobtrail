@@ -52,13 +52,6 @@ python -m pytest
 
 33 tests across auth (expired, forged and `alg: none` tokens, refresh reuse), applications (the status machine, ownership isolation, pagination), jobs (retry with backoff, exclusive claiming, privacy), migrations, and the OpenAPI snapshot. I also ran the real server against a migrated database with curl, and opened `/docs` in headless Chrome for the screenshot above.
 
-## What it does not do
-
-- The worker runs inside the API process. That is fine for one instance. For several instances you would run workers as separate processes, which the claim logic already allows, but I did not test that.
-- There is no rate limiting on login, no email verification and no password reset.
-- Link checks follow whatever URL a user stores, from the server. Before exposing this to people you do not trust, block private address ranges there. I did not.
-- SQLite only, as said above.
-
 ## Layout
 
 ```
